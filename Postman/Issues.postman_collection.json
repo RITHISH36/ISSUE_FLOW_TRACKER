@@ -1,0 +1,66 @@
+{
+  "info": {
+    "_postman_id": "795ed8ce-94dc-4b92-abe9-4cb2d34e5f3c",
+    "name": "Issues",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "52333246",
+    "_collection_link": "https://go.postman.co/collection/52333246-795ed8ce-94dc-4b92-abe9-4cb2d34e5f3c?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "CreateIssue",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getAllIssues",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "getIssueId",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UpdateIssue",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DeleteIssue",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": ""
+        }
+      },
+      "response": []
+    }
+  ]
+}
