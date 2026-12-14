@@ -149,15 +149,38 @@ const createIssue = async (req, res) => {
 const getAllIssues = async (req, res) => {
   const page = req.query.page === undefined ? 1 : Number(req.query.page);
   const limit = req.query.limit === undefined ? 50 : Number(req.query.limit);
+  const assignedToMe = req.query.assignedToMe;
+  const projectId = req.query.project;
 
   if (!Number.isInteger(page) || page < 1 || !Number.isInteger(limit) || limit < 1 || limit > 100) {
     return res.status(400).json({ message: 'Page must be positive and limit must be between 1 and 100.' });
   }
 
+  if (assignedToMe !== undefined && !['true', 'false'].includes(assignedToMe)) {
+    return res.status(400).json({ message: 'assignedToMe must be true or false.' });
+  }
+
+  if (projectId !== undefined && !mongoose.isValidObjectId(projectId)) {
+    return res.status(400).json({ message: 'Project must be a valid project ID.' });
+  }
+
   try {
-    const ownedProjects = await Project.find({ owner: req.user.id }).select('_id').lean();
+    const projectFilter = { owner: req.user.id };
+    if (projectId !== undefined) {
+      projectFilter._id = projectId;
+    }
+
+    const ownedProjects = await Project.find(projectFilter).select('_id').lean();
+    if (projectId !== undefined && ownedProjects.length === 0) {
+      return res.status(404).json({ message: 'Project not found.' });
+    }
+
     const projectIds = ownedProjects.map((project) => project._id);
     const filter = { project: { $in: projectIds } };
+    if (assignedToMe === 'true') {
+      filter.assignee = req.user.id;
+    }
+
     const [issues, total] = await Promise.all([
       Issue.find(filter)
         .sort({ updatedAt: -1 })
