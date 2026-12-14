@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import AuthContext from './AuthContextStore.js'
+import apiUrl from '../config/api.js'
 
 const sessionKey = 'issueflow_session'
 
@@ -71,7 +72,7 @@ function AuthProvider({ children }) {
   const authenticate = useCallback(async (endpoint, details) => {
     let response
     try {
-      response = await fetch(endpoint, {
+      response = await fetch(apiUrl(endpoint), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(details),

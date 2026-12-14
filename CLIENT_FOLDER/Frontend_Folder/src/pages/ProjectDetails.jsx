@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import useAuth from '../context/useAuth.js'
 import usePageMotion from '../hooks/usePageMotion.js'
+import apiUrl from '../config/api.js'
 
 const priorities = ['low', 'medium', 'high', 'urgent']
 const statuses = ['open', 'in_progress', 'blocked', 'resolved', 'closed']
@@ -43,7 +44,7 @@ function IssueComments({ issue, userId, token, logout, navigate }) {
 
       try {
         const firstResponse = await fetch(
-          `/api/issues/${issue._id}/comments?limit=100`,
+          apiUrl(`/api/issues/${issue._id}/comments?limit=100`),
           {
             headers: { Authorization: `Bearer ${token}` },
             signal: controller.signal,
@@ -82,7 +83,7 @@ function IssueComments({ issue, userId, token, logout, navigate }) {
         const allComments = [...firstData.comments]
         for (let page = 2; page <= firstData.pagination.pages; page += 1) {
           const response = await fetch(
-            `/api/issues/${issue._id}/comments?limit=100&page=${page}`,
+            apiUrl(`/api/issues/${issue._id}/comments?limit=100&page=${page}`),
             {
               headers: { Authorization: `Bearer ${token}` },
               signal: controller.signal,
@@ -133,7 +134,7 @@ function IssueComments({ issue, userId, token, logout, navigate }) {
   const sendCommentRequest = async (url, options) => {
     let response
     try {
-      response = await fetch(url, {
+      response = await fetch(apiUrl(url), {
         ...options,
         headers: {
           Authorization: `Bearer ${token}`,
@@ -363,7 +364,7 @@ function ProjectDetails() {
       setError('')
 
       try {
-        const response = await fetch(`/api/projects/${projectId}`, {
+        const response = await fetch(apiUrl(`/api/projects/${projectId}`), {
           headers: { Authorization: `Bearer ${token}` },
           signal: controller.signal,
         })
@@ -420,7 +421,7 @@ function ProjectDetails() {
 
       try {
         const response = await fetch(
-          `/api/issues?project=${encodeURIComponent(projectId)}&limit=100`,
+          apiUrl(`/api/issues?project=${encodeURIComponent(projectId)}&limit=100`),
           {
             headers: { Authorization: `Bearer ${token}` },
             signal: controller.signal,
@@ -459,7 +460,7 @@ function ProjectDetails() {
         const allIssues = [...data.issues]
         for (let page = 2; page <= data.pagination.pages; page += 1) {
           const pageResponse = await fetch(
-            `/api/issues?project=${encodeURIComponent(projectId)}&limit=100&page=${page}`,
+            apiUrl(`/api/issues?project=${encodeURIComponent(projectId)}&limit=100&page=${page}`),
             {
               headers: { Authorization: `Bearer ${token}` },
               signal: controller.signal,
@@ -510,7 +511,7 @@ function ProjectDetails() {
   const sendIssueRequest = async (url, options = {}) => {
     let response
     try {
-      response = await fetch(url, {
+      response = await fetch(apiUrl(url), {
         ...options,
         headers: {
           Authorization: `Bearer ${token}`,

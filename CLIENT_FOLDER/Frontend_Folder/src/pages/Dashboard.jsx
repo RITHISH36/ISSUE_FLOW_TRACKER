@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import useAuth from '../context/useAuth.js'
 import usePageMotion from '../hooks/usePageMotion.js'
+import apiUrl from '../config/api.js'
 
 function Dashboard() {
   const pageRef = usePageMotion()
@@ -25,9 +26,9 @@ function Dashboard() {
       try {
         const headers = { Authorization: `Bearer ${token}` }
         const responses = await Promise.all([
-          fetch('/api/projects', { headers, signal: controller.signal }),
-          fetch('/api/issues?limit=1', { headers, signal: controller.signal }),
-          fetch('/api/issues?assignedToMe=true&limit=1', {
+          fetch(apiUrl('/api/projects'), { headers, signal: controller.signal }),
+          fetch(apiUrl('/api/issues?limit=1'), { headers, signal: controller.signal }),
+          fetch(apiUrl('/api/issues?assignedToMe=true&limit=1'), {
             headers,
             signal: controller.signal,
           }),
@@ -99,7 +100,7 @@ function Dashboard() {
   const sendProjectRequest = async (url, options = {}) => {
     let response
     try {
-      response = await fetch(url, {
+      response = await fetch(apiUrl(url), {
         ...options,
         headers: {
           Authorization: `Bearer ${token}`,
