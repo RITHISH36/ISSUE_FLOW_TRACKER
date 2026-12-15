@@ -346,7 +346,7 @@
 
 .project-card:hover {
   border-color: var(--border);
-  box-shadow: 0 10px 26px rgba(29, 86, 54, 0.06);
+  box-shadow: 0 10px 26px rgba(5, 173, 69, 0.16);
   transform: translateY(-1px);
 }
 
@@ -425,6 +425,16 @@
 
 .issue-form-grid select {
   text-transform: capitalize;
+}
+
+.issue-form-grid input[type="date"],
+.issue-form-grid select {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  height: 48px;
+  min-height: 48px;
 }
 
 .issue-card {

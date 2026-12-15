@@ -727,7 +727,7 @@ function ProjectDetails() {
                 </label>
                 <label>
                   Due date
-                  <input
+                  <input 
                     type="date"
                     value={issueForm.dueDate}
                     onChange={(event) =>
